@@ -9,13 +9,15 @@
 
     <import resource="application-context-db.xml" />
     <import resource="application-context-cache.xml" />
-    <import resource="application-context-messaging.xml" />
+    <!-- <import resource="application-context-messaging.xml" /> --> <!-- Disabled: ActiveMQ not required -->
     <import resource="application-context-scheduling.xml" />
     <import resource="application-context-rest.xml" />
 
     <!-- enabling @Controllers scanning -->
     <context:component-scan base-package="com.mycompany.entapp.snowman">
         <context:include-filter type="annotation" expression="javax.ws.rs.Path"/>
+        <!-- Exclude messaging adapters since ActiveMQ is disabled -->
+        <context:exclude-filter type="regex" expression="com\.mycompany\.entapp\.snowman\.infrastructure\.messaging\.adapter\..*"/>
     </context:component-scan>
 
     <context:annotation-config/>

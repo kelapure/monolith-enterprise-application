@@ -14,7 +14,7 @@ import org.springframework.stereotype.Repository;
 public class ProjectDaoImpl extends AbstractHibernateDao implements ProjectDao {
     @Override
     public Project retrieveProject(int projectId) {
-        return (Project) getCurrentSession().get(Project.class, projectId);
+        return getCurrentSession().get(Project.class, projectId);
     }
 
     @Override
