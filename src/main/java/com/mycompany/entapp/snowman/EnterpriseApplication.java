@@ -25,7 +25,8 @@ public class EnterpriseApplication {
 
         final ServerConnector serverConnector = new ServerConnector(server);
 
-        serverConnector.setPort(resolvePort());
+        int port = resolvePort();
+        serverConnector.setPort(port);
 
         server.setConnectors(new Connector[]{serverConnector});
 
@@ -37,6 +38,11 @@ public class EnterpriseApplication {
 
         server.setHandler(webAppContext);
         server.start();
+
+        System.out.println("========================================");
+        System.out.println("Snowman Enterprise Application Started");
+        System.out.println("Server running on port: " + port);
+        System.out.println("========================================");
 
         Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
             @Override
